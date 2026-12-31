@@ -1,226 +1,815 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d1b">
-  <meta name="description" content="NexoraHost - Panel de hosting para servidores Minecraft.">
-  <title>NexoraHost | Minecraft Hosting</title>
-  <style>
-    :root{--bg:#080d1b;--panel:#101a2d;--panel2:#14213a;--line:#243653;--text:#edf5ff;--muted:#9aabc4;--blue:#36b9ff;--cyan:#56e0e8;--green:#39d98a;--red:#ff6b7a}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#14345b 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
-    button,input,select{font:inherit}button{cursor:pointer}.shell{display:flex;min-height:100vh}.sidebar{width:250px;background:#0b1323;border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column;flex-shrink:0}
-    .brand{display:flex;align-items:center;gap:11px;padding:4px 9px 25px}.logo{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,var(--blue),#675bff);display:grid;place-items:center;font-weight:900;color:#06111e;font-size:20px;box-shadow:0 7px 25px #249fff35}.brand b{font-size:18px;letter-spacing:.6px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.5px}
-    .nav-label{color:#6f83a2;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:13px 11px 7px}.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:10px;background:transparent;color:#aebed4;text-align:left;margin:2px 0}.nav button:hover,.nav button.active{background:#142a47;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--blue)}.nav .ico{width:19px;text-align:center;color:var(--cyan)}
-    .side-bottom{margin-top:auto;border:1px solid var(--line);border-radius:13px;padding:13px;color:var(--muted);font-size:12px}.side-bottom b{color:var(--text);display:block;margin-bottom:4px}
-    main{min-width:0;flex:1;padding:26px clamp(16px,4vw,48px) 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:28px}.crumb{color:var(--muted);font-size:13px}.profile{display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line);padding:7px 11px;border-radius:12px;font-size:13px}.avatar{width:28px;height:28px;border-radius:9px;background:#1c4770;display:grid;place-items:center;color:#aee7ff;font-weight:800}
-    h1{font-size:clamp(25px,4vw,34px);line-height:1.15;margin:0 0 8px}h2{font-size:19px;margin:0 0 15px}.sub{color:var(--muted);margin:0 0 24px}.view{display:none}.view.active{display:block}.hero{border:1px solid #24517b;background:linear-gradient(115deg,#102c4c,#14213a 65%,#18264a);border-radius:18px;padding:25px;position:relative;overflow:hidden;margin-bottom:22px}.hero:after{content:"✦";position:absolute;right:35px;top:-34px;font-size:170px;color:#56cfff12}.hero h1 span{color:var(--cyan)}.hero p{max-width:620px;color:#c1d3e8;margin:10px 0 18px}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #2c5575;background:#102d49;color:#bceaff;border-radius:99px;padding:5px 10px;font-size:11px;font-weight:700}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
-    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:linear-gradient(160deg,#111e33,#0e1829);border:1px solid var(--line);border-radius:15px;padding:18px;min-width:0}.stat{color:var(--muted);font-size:12px}.stat strong{display:block;color:var(--text);font-size:25px;margin-top:5px}.card-icon{font-size:22px;margin-bottom:12px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 13px}
-    .btn{border:1px solid #2a5477;border-radius:10px;background:#153653;color:#e8f7ff;padding:10px 14px;font-weight:700}.btn:hover{filter:brightness(1.15)}.btn.primary{background:linear-gradient(100deg,#168ed2,#2869d8);border:0}.btn.ghost{background:transparent;border-color:var(--line);color:#c4d4e8}.btn.danger{background:#3b1b2b;border-color:#743348;color:#ffb7c0}.btn:disabled{opacity:.45;cursor:not-allowed}
-    .server{display:flex;align-items:center;gap:13px}.server-icon{width:46px;height:46px;border-radius:13px;background:#153c5d;display:grid;place-items:center;font-size:22px}.server-info{min-width:0;flex:1}.server-info b{display:block}.server-info small{color:var(--muted)}.status{font-size:11px;color:#8ceabc;background:#123b31;border-radius:99px;padding:4px 8px;white-space:nowrap}
-    .empty{border:1px dashed #355071;border-radius:14px;padding:28px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:5px}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);font-size:13px}.table th{color:var(--muted);font-weight:600}
-    .field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:#aebed4}.field input,.field select{width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:#091323;color:var(--text);outline:none}.field input:focus,.field select:focus{border-color:var(--blue)}
-    .notice{border:1px solid #65542b;background:#2c2616;color:#f6dfa0;border-radius:11px;padding:12px 14px;font-size:12px;margin:14px 0}.muted{color:var(--muted)}.plugin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.plugin{display:flex;gap:12px;align-items:flex-start}.plugin .picon{font-size:25px}.plugin p{margin:4px 0 10px;color:var(--muted);font-size:12px}.tag{font-size:10px;color:#9bdcff;background:#15324e;padding:3px 7px;border-radius:6px}
-    .mobile-menu{display:none}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#eaf6ff;color:#102033;padding:11px 16px;border-radius:10px;box-shadow:0 10px 35px #0008;display:none;z-index:10;font-size:13px;font-weight:650;max-width:90vw}
-    footer{color:#6f83a2;text-align:center;font-size:11px;padding-top:30px}
-    @media(max-width:850px){.sidebar{width:215px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:650px){.shell{display:block}.sidebar{width:100%;height:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:3px 5px 10px}.nav-label,.side-bottom{display:none}.nav{display:flex;overflow:auto;gap:4px;padding-bottom:2px}.nav button{width:auto;white-space:nowrap;padding:9px 10px;font-size:12px}.nav .ico{display:none}main{padding:19px 14px 35px}.top{margin-bottom:20px}.grid{grid-template-columns:1fr 1fr}.plugin-grid{grid-template-columns:1fr}.hero{padding:20px}.hero:after{right:0;font-size:120px}}
-    @media(max-width:390px){.grid{grid-template-columns:1fr}.profile .name{display:none}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffb8d2">
+<title>NexoraHost | Hosting Minecraft</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='85'%3E🍕%3C/text%3E%3C/svg%3E">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --pink:#ffb8d2;
+  --pink2:#f477a8;
+  --yellow:#ffdf62;
+  --cream:#fffaf0;
+  --dark:#30252b;
+  --muted:#75666e;
+  --white:#fff;
+  --border:#f3dce5;
+  --green:#168653;
+  --red:#c63d50;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+}
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+a{color:inherit}
+.hidden{display:none!important}
+.container{width:min(1120px,92%);margin:auto}
+
+/* CABECERA */
+header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  padding:14px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.logo{
+  font-size:25px;
+  font-weight:900;
+  color:var(--pink2);
+  text-decoration:none;
+}
+.logo span{color:var(--dark)}
+nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav a{
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
+}
+nav a:hover{color:var(--pink2)}
+
+/* BOTONES */
+.btn{
+  border:0;
+  border-radius:12px;
+  padding:12px 18px;
+  background:var(--yellow);
+  color:var(--dark);
+  font-weight:bold;
+  display:inline-block;
+  text-decoration:none;
+}
+.btn:hover{filter:brightness(.96)}
+.btn-pink{background:var(--pink2);color:white}
+.btn-dark{background:var(--dark);color:white}
+.btn-small{padding:9px 13px;font-size:13px}
+
+/* PORTADA */
+.hero{
+  padding:75px 0;
+  background:linear-gradient(120deg,#ffe0eb,#fff5d1);
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:30px;
+  align-items:center;
+}
+.tag{
+  display:inline-block;
+  padding:9px 14px;
+  background:var(--yellow);
+  border-radius:30px;
+  font-size:13px;
+  font-weight:bold;
+}
+.hero h1{
+  font-size:clamp(38px,6vw,65px);
+  line-height:1.05;
+  margin:20px 0;
+}
+.hero h1 span{color:var(--pink2)}
+.hero p{font-size:17px;line-height:1.7;color:#57464f}
+.hero-art{
+  background:#fff;
+  border:5px solid white;
+  border-radius:30px;
+  padding:35px;
+  text-align:center;
+  box-shadow:0 15px 40px #d99ab544;
+}
+.hero-art .pizza{font-size:105px}
+.hero-art .bee{font-size:45px}
+
+/* SECCIONES */
+section{padding:65px 0}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:34px;margin:0 0 10px}
+.section-title p{color:var(--muted);line-height:1.6}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.card{
+  background:#fff;
+  padding:25px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  box-shadow:0 7px 22px #42202b0b;
+}
+.card h3{margin:12px 0}
+.card p{color:var(--muted);line-height:1.6}
+.feature-icon{font-size:36px}
+.plan-free{border:3px solid var(--yellow)}
+.plan-label{
+  display:inline-block;
+  background:var(--yellow);
+  padding:6px 11px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+}
+.price{font-size:34px;font-weight:900;margin:15px 0}
+.price small{font-size:14px;font-weight:normal}
+.card ul{list-style:none;padding:0;line-height:2}
+.card li:before{content:"✓ ";color:var(--pink2);font-weight:bold}
+.card .btn{width:100%;margin-top:12px}
+
+/* PANEL */
+#dashboard{background:#fff0f5}
+.panel-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:25px;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.server{
+  background:#fff;
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  margin-top:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.server h3{margin:0 0 8px}
+.server p{margin:5px 0;color:var(--muted)}
+.status{color:var(--green)!important;font-weight:bold}
+.notice{
+  background:#fff8dc;
+  border:1px solid #f2df9a;
+  border-radius:12px;
+  padding:14px;
+  line-height:1.6;
+  margin-top:20px;
+}
+.empty{
+  padding:25px;
+  background:#fff;
+  border-radius:15px;
+  border:1px dashed #e6b6c9;
+  color:var(--muted);
+  text-align:center;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:30;
+  background:#21151dcc;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+.modal.show{display:flex}
+.modal-box{
+  width:min(420px,100%);
+  background:#fff;
+  padding:28px;
+  border-radius:22px;
+  position:relative;
+}
+.modal-box h2{margin:0 0 18px}
+.modal-box input{
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border:1px solid var(--border);
+  border-radius:10px;
+  outline-color:var(--pink2);
+}
+.modal-box .btn{width:100%;margin-top:12px}
+.close{
+  position:absolute;
+  right:17px;
+  top:12px;
+  background:none;
+  border:0;
+  font-size:25px;
+}
+.message{font-size:14px;line-height:1.5;margin-top:12px}
+.error{color:var(--red)}
+.success{color:var(--green)}
+#switchAuth{color:var(--pink2);font-weight:bold}
+footer{
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:35px 15px;
+}
+footer p{color:#e9dce2;margin-top:8px}
+
+@media(max-width:760px){
+  header{justify-content:center}
+  nav{justify-content:center}
+  .hero-grid{grid-template-columns:1fr}
+  .hero{text-align:center}
+  .cards,.stats{grid-template-columns:1fr}
+}
+</style>
 </head>
+
 <body>
-<div class="shell">
-  <aside class="sidebar">
-    <div class="brand"><div class="logo">N</div><div><b>NEXORAHOST</b><small>MINECRAFT HOSTING</small></div></div>
-    <div class="nav-label">PLATAFORMA</div>
-    <nav class="nav" aria-label="Navegación principal">
-      <button class="active" data-view="inicio"><span class="ico">⌂</span> Inicio</button>
-      <button data-view="servidores"><span class="ico">▣</span> Mis servidores</button>
-      <button data-view="consola"><span class="ico">⌘</span> Consola</button>
-      <button data-view="archivos"><span class="ico">▤</span> Archivos</button>
-      <button data-view="versiones"><span class="ico">◈</span> Versiones</button>
-      <button data-view="plugins"><span class="ico">🧩</span> Plugins</button>
-      <button data-view="backups"><span class="ico">◷</span> Copias de seguridad</button>
-      <button data-view="usuarios"><span class="ico">♙</span> Usuarios</button>
-      <button data-view="ajustes"><span class="ico">⚙</span> Configuración</button>
-      <button data-view="cuenta"><span class="ico">◎</span> Mi cuenta</button>
-    </nav>
-    <div class="side-bottom"><b>✦ NexoraHost FREE</b>Panel de demostración. Conectaremos los servidores reales más adelante.</div>
-  </aside>
-  <main>
-    <div class="top"><div class="crumb">NexoraHost <span class="muted">/</span> <span id="crumb">Inicio</span></div><div class="profile"><div class="avatar">N</div><span class="name">Mi cuenta</span></div></div>
 
-    <section class="view active" id="inicio">
-      <div class="hero"><span class="pill"><span class="dot"></span> PANEL NEXORAHOST</span><h1>Tu mundo. <span>Tu servidor.</span></h1><p>Bienvenido a NexoraHost. Administra tus servidores Minecraft desde un solo lugar, instala plugins y prepara tu próxima aventura.</p><button class="btn primary" onclick="showView('servidores')">Ver mis servidores →</button></div>
-      <div class="grid">
-        <div class="card"><div class="card-icon">🖥️</div><div class="stat">Mis servidores<strong>0</strong></div></div>
-        <div class="card"><div class="card-icon">🧩</div><div class="stat">Plugins instalados<strong>0</strong></div></div>
-        <div class="card"><div class="card-icon">☁️</div><div class="stat">Copias guardadas<strong>0</strong></div></div>
-      </div>
-      <div class="section-head"><h2>Comienza aquí</h2></div>
-      <div class="grid">
-        <div class="card"><div class="card-icon">🎮</div><b>Crea tu servidor</b><p class="muted">Prepara un espacio para jugar con tus amigos.</p><button class="btn" onclick="showView('servidores')">Mis servidores</button></div>
-        <div class="card"><div class="card-icon">🧩</div><b>Explora plugins</b><p class="muted">Descubre complementos para personalizar Minecraft.</p><button class="btn" onclick="showView('plugins')">Ver plugins</button></div>
-        <div class="card"><div class="card-icon">📡</div><b>Conexión del servidor</b><p class="muted">Las direcciones se mostrarán cuando configuremos el servidor real.</p><span class="tag">IP pendiente</span></div>
-      </div>
-    </section>
+<header>
+  <a href="#inicio" class="logo">Nexora<span>Host</span> 🍕</a>
 
-    <section class="view" id="servidores">
-      <h1>Mis servidores</h1><p class="sub">Administra tus servidores de Minecraft.</p>
-      <div class="notice">Todavía no hay servidores conectados. Esta interfaz es la base visual; para crear, iniciar y administrar servidores reales habrá que conectar un backend y una máquina anfitriona.</div>
-      <div class="empty"><div style="font-size:35px">🖥️</div><strong>Aún no tienes servidores</strong>Cuando conectemos el sistema de hosting, tus servidores aparecerán aquí.<br><br><button class="btn primary" onclick="toast('La creación estará disponible al conectar el backend.')">＋ Crear servidor</button></div>
-      <div class="section-head"><h2>Direcciones de conexión</h2></div><div class="card"><b>Dominio:</b> <span class="muted">Pendiente de registrar y configurar</span><br><b>IP numérica:</b> <span class="muted">Pendiente de obtener del servidor</span></div>
-    </section>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#planes">Planes</a>
+    <a href="#caracteristicas">Características</a>
+    <a href="#dashboard" id="panelLink" class="hidden">Mi panel</a>
 
-    <section class="view" id="consola">
-      <h1>Consola</h1><p class="sub">Terminal de administración de Minecraft.</p>
-      <div class="notice">La consola real necesita una conexión segura con el servidor. No escribas contraseñas ni claves aquí.</div>
-      <div class="card"><div style="background:#060b14;border:1px solid var(--line);border-radius:10px;padding:15px;min-height:190px;font:13px/1.8 ui-monospace,monospace;color:#8fe4b4"><div>NexoraHost Console</div><div class="muted">Esperando conexión con un servidor...</div><div style="color:#7388a4">No hay una sesión activa.</div></div><div class="field"><label>Comando de consola</label><input id="command" placeholder="Ej.: list" disabled></div><button class="btn" disabled>Enviar comando</button></div>
-    </section>
+    <button class="btn btn-small" id="loginButton">Iniciar sesión</button>
+    <button class="btn btn-pink btn-small" id="registerButton">Registrarse</button>
+    <button class="btn btn-dark btn-small hidden" id="logoutButton">Salir</button>
+  </nav>
+</header>
 
-    <section class="view" id="archivos">
-      <h1>Administrador de archivos</h1><p class="sub">Los archivos del servidor aparecerán aquí cuando esté conectado.</p>
-      <div class="empty"><div style="font-size:35px">📁</div><strong>No hay ningún servidor conectado</strong>El explorador permitirá gestionar archivos, carpetas y configuraciones cuando conectemos el panel.</div>
-    </section>
+<main>
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div>
+      <span class="tag">🐝 TU MUNDO, TU SERVIDOR</span>
+      <h1>Tu aventura comienza con <span>NexoraHost</span></h1>
+      <p>
+        Organiza tus proyectos de Minecraft desde un panel sencillo.
+        Crea tu cuenta y descubre nuestros planes.
+      </p>
+      <br>
+      <button class="btn btn-pink" id="heroRegister">Comenzar ahora</button>
+      <a class="btn" href="#planes">Ver planes</a>
+    </div>
 
-    <section class="view" id="versiones">
-      <h1>Versiones</h1><p class="sub">Selecciona el software y la versión para tu servidor.</p>
-      <div class="grid">
-        <div class="card"><div class="card-icon">🟩</div><b>Paper</b><p class="muted">Optimizado para plugins.</p><span class="tag">Preparado para configurar</span></div>
-        <div class="card"><div class="card-icon">🟦</div><b>Vanilla</b><p class="muted">Minecraft original.</p><span class="tag">Preparado para configurar</span></div>
-        <div class="card"><div class="card-icon">🟪</div><b>Purpur</b><p class="muted">Opciones adicionales de configuración.</p><span class="tag">Preparado para configurar</span></div>
-        <div class="card"><div class="card-icon">🟧</div><b>Fabric</b><p class="muted">Plataforma para mods.</p><span class="tag">Preparado para configurar</span></div>
-      </div><div class="notice">La instalación de versiones se habilitará al conectar el servidor real.</div>
-    </section>
-
-    <section class="view" id="plugins">
-      <h1>Centro de plugins</h1><p class="sub">Encuentra complementos para personalizar tu servidor Minecraft.</p>
-      <div class="field"><label>Buscar plugins</label><input id="pluginSearch" placeholder="Busca por nombre o categoría..." oninput="filterPlugins()"></div>
-      <div class="plugin-grid" id="pluginGrid">
-        <div class="card plugin" data-search="essentialsx administracion comandos"><div class="picon">🧰</div><div><b>EssentialsX</b><p>Comandos básicos, hogares, warps y herramientas de administración.</p><span class="tag">Administración</span> <button class="btn" onclick="pluginInfo('EssentialsX')">Detalles</button></div></div>
-        <div class="card plugin" data-search="luckperms permisos rangos"><div class="picon">🔐</div><div><b>LuckPerms</b><p>Gestiona permisos, grupos y rangos de jugadores.</p><span class="tag">Permisos</span> <button class="btn" onclick="pluginInfo('LuckPerms')">Detalles</button></div></div>
-        <div class="card plugin" data-search="worldedit construccion mapas"><div class="picon">🗺️</div><div><b>WorldEdit</b><p>Herramientas para construir y editar grandes áreas.</p><span class="tag">Construcción</span> <button class="btn" onclick="pluginInfo('WorldEdit')">Detalles</button></div></div>
-        <div class="card plugin" data-search="vault economia"><div class="picon">💰</div><div><b>Vault</b><p>Interfaz de economía y permisos para otros plugins.</p><span class="tag">Economía</span> <button class="btn" onclick="pluginInfo('Vault')">Detalles</button></div></div>
-        <div class="card plugin" data-search="griefprevention proteccion claims"><div class="picon">🛡️</div><div><b>GriefPrevention</b><p>Ayuda a proteger las construcciones de los jugadores.</p><span class="tag">Protección</span> <button class="btn" onclick="pluginInfo('GriefPrevention')">Detalles</button></div></div>
-        <div class="card plugin" data-search="spark rendimiento diagnostico"><div class="picon">⚡</div><div><b>spark</b><p>Herramientas de diagnóstico y rendimiento.</p><span class="tag">Rendimiento</span> <button class="btn" onclick="pluginInfo('spark')">Detalles</button></div></div>
-      </div>
-      <div class="notice">Este catálogo es una muestra. Los botones aún no descargan ni instalan archivos. La instalación real se conectará de forma segura al panel del servidor y comprobará la versión compatible.</div>
-    </section>
-
-    <section class="view" id="backups">
-      <h1>Copias de seguridad</h1><p class="sub">Protege tus mundos y configuraciones.</p><div class="empty"><div style="font-size:35px">☁️</div><strong>No hay copias de seguridad</strong>Conectaremos la creación y restauración de backups cuando haya un servidor real.</div>
-    </section>
-    <section class="view" id="usuarios">
-      <h1>Usuarios y permisos</h1><p class="sub">Administra quién puede acceder a tu servidor.</p><div class="empty"><div style="font-size:35px">👥</div><strong>Sin usuarios adicionales</strong>La gestión de usuarios estará disponible al conectar el backend.</div>
-    </section>
-    <section class="view" id="ajustes">
-      <h1>Configuración</h1><p class="sub">Preferencias generales de NexoraHost.</p><div class="card"><b>Plan actual</b><p class="muted">FREE — demostración de interfaz</p><b>Estado de conexión</b><p class="muted">Backend pendiente de configurar</p><b>Dirección del servidor</b><p class="muted">Todavía no asignada</p></div>
-    </section>
-    <section class="view" id="cuenta">
-      <h1>Mi cuenta</h1><p class="sub">Información de tu perfil.</p><div class="card"><div class="field"><label>Nombre de usuario</label><input value="Invitado" readonly></div><div class="field"><label>Correo electrónico</label><input value="No conectado" readonly></div><div class="notice">El registro y el inicio de sesión reales requieren un servicio de autenticación seguro. No introduzcas datos personales en esta demostración.</div></div>
-    </section>
-    <footer>© 2026 NexoraHost · Tu mundo, tu servidor, tu aventura.</footer>
-  </main>
-</div>
-<div class="toast" id="toast"></div>
-<script>
-  const labels={inicio:"Inicio",servidores:"Mis servidores",consola:"Consola",archivos:"Archivos",versiones:"Versiones",plugins:"Plugins",backups:"Copias de seguridad",usuarios:"Usuarios",ajustes:"Configuración",cuenta:"Mi cuenta"};
-  function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));document.getElementById('crumb').textContent=labels[id]||'Inicio';window.scrollTo({top:0,behavior:'smooth'});}
-  document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
-  let toastTimer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',3000);}
-  function pluginInfo(name){toast(name+': catálogo de muestra. Instalación real pendiente de conexión.');}
-  function filterPlugins(){const q=document.getElementById('pluginSearch').value.toLowerCase();document.querySelectorAll('.plugin').forEach(p=>p.style.display=p.dataset.search.includes(q)||p.innerText.toLowerCase().includes(q)?'flex':'none');}
-</script>
-</body>
-</html> 
-
-<section id="planes" class="planes">
-  <h2>Nuestros planes</h2>
-  <p>Elige el plan ideal para tu servidor Minecraft.</p>
-
-  <div class="plan-card">
-    <span class="plan-etiqueta">GRATIS</span>
-    <h3>🌱 PLAN DIRT</h3>
-    <h2>$0 <small>/ siempre</small></h2>
-
-    <p>
-      ¡Comienza tu aventura con NexoraHost!
-      El plan Dirt es perfecto para principiantes
-      que quieren crear su primer servidor de Minecraft
-      y jugar con sus amigos sin pagar.
-    </p>
-
-    <ul>
-      <li>✓ Plan completamente gratuito</li>
-      <li>✓ Ideal para principiantes</li>
-      <li>✓ Crea tu primer servidor</li>
-      <li>✓ Juega con tus amigos</li>
-    </ul>
-
-    <a href="#servidores" class="plan-boton">
-      Comenzar gratis
-    </a>
+    <div class="hero-art">
+      <div class="bee">🐝</div>
+      <div class="pizza">🍕</div>
+      <h2>¡Bienvenido a NexoraHost!</h2>
+      <p>Hosting para tus aventuras.</p>
+    </div>
   </div>
 </section>
 
-<style>
-.planes {
-  padding: 45px 20px;
-  text-align: center;
-  color: white;
+<section id="caracteristicas">
+  <div class="container">
+    <div class="section-title">
+      <h2>¿Por qué NexoraHost?</h2>
+      <p>Todo organizado para comenzar tu aventura.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="feature-icon">🎮</div>
+        <h3>Hosting Minecraft</h3>
+        <p>Organiza tus proyectos de Minecraft desde tu panel.</p>
+      </div>
+      <div class="card">
+        <div class="feature-icon">⚡</div>
+        <h3>Panel sencillo</h3>
+        <p>Consulta tus servidores y tus planes fácilmente.</p>
+      </div>
+      <div class="card">
+        <div class="feature-icon">🔒</div>
+        <h3>Tu cuenta</h3>
+        <p>Accede a tus propios registros de servidor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="planes">
+  <div class="container">
+    <div class="section-title">
+      <h2>Nuestros planes</h2>
+      <p>Escoge el plan para comenzar tu proyecto.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card plan-free">
+        <span class="plan-label">GRATUITO</span>
+        <h3>🍕 Dirt</h3>
+        <div class="price">$0 <small>/ siempre</small></div>
+        <p>Ideal para comenzar a organizar tu servidor.</p>
+        <ul>
+          <li>Plan gratuito</li>
+          <li>Panel de usuario</li>
+          <li>Registro de servidores</li>
+        </ul>
+        <button class="btn btn-pink" id="chooseDirt">Elegir Dirt</button>
+      </div>
+
+      <div class="card">
+        <span class="plan-label">PRÓXIMAMENTE</span>
+        <h3>🐝 Bee</h3>
+        <div class="price">Próximamente</div>
+        <p>Un plan futuro de NexoraHost.</p>
+        <ul>
+          <li>Detalles por anunciar</li>
+          <li>Disponibilidad pendiente</li>
+        </ul>
+        <button class="btn" disabled>Próximamente</button>
+      </div>
+
+      <div class="card">
+        <span class="plan-label">PRÓXIMAMENTE</span>
+        <h3>⭐ Premium</h3>
+        <div class="price">Próximamente</div>
+        <p>Un plan futuro para proyectos más grandes.</p>
+        <ul>
+          <li>Detalles por anunciar</li>
+          <li>Disponibilidad pendiente</li>
+        </ul>
+        <button class="btn" disabled>Próximamente</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dashboard" class="hidden">
+  <div class="container">
+    <div class="panel-head">
+      <div>
+        <h2>Mi panel NexoraHost 🍕</h2>
+        <p id="accountInfo"></p>
+      </div>
+      <button class="btn btn-pink" id="createServerButton">+ Crear servidor</button>
+    </div>
+
+    <div class="stats">
+      <div class="card">
+        <h3>Mis servidores</h3>
+        <div class="price" id="serverCount">0</div>
+      </div>
+      <div class="card">
+        <h3>Mi plan</h3>
+        <div class="price" style="font-size:25px">Dirt</div>
+      </div>
+      <div class="card">
+        <h3>Cuenta</h3>
+        <div class="price" style="font-size:25px">Activa</div>
+      </div>
+    </div>
+
+    <br>
+    <h2>Mis servidores</h2>
+    <div id="serverList">
+      <div class="empty">Cargando servidores...</div>
+    </div>
+
+    <div class="notice">
+      <strong>Información:</strong> crear un servidor aquí guarda un registro
+      en tu cuenta. Todavía no crea ni enciende una máquina real de Minecraft.
+      Para eso hace falta conectar un proveedor de infraestructura.
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <h2>NexoraHost 🍕🐝</h2>
+  <p>Tu mundo, tu servidor.</p>
+  <p>© 2026 NexoraHost. Todos los derechos reservados.</p>
+</footer>
+
+<!-- VENTANA DE CUENTA -->
+<div class="modal" id="authModal">
+  <div class="modal-box">
+    <button class="close" id="closeModal" aria-label="Cerrar">×</button>
+    <h2 id="modalTitle">Iniciar sesión</h2>
+
+    <form id="authForm">
+      <input id="email" type="email" placeholder="Correo electrónico"
+        autocomplete="email" required>
+      <input id="password" type="password" placeholder="Contraseña"
+        minlength="6" autocomplete="current-password" required>
+      <button class="btn btn-pink" id="authSubmit" type="submit">Entrar</button>
+    </form>
+
+    <p class="message" id="authMessage" role="status"></p>
+
+    <p style="margin-top:15px;font-size:14px">
+      <span id="switchText">¿No tienes cuenta?</span>
+      <a href="#" id="switchAuth">Registrarse</a>
+    </p>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* =====================================
+   CONFIGURACIÓN DE SUPABASE
+   Pega tu clave pública en SUPABASE_ANON_KEY.
+   Nunca uses la clave service_role aquí.
+===================================== */
+
+const SUPABASE_URL =
+  "https://ezhsfqzblxcfrrgpjbgq.supabase.co";
+
+const SUPABASE_ANON_KEY =
+  "PEGA_AQUI_TU_CLAVE_PUBLICA";
+
+let db = null;
+let authMode = "login";
+let selectedPlan = "dirt";
+let currentUser = null;
+let authListenerReady = false;
+
+const $ = (id) => document.getElementById(id);
+
+function setMessage(element, message, type = "") {
+  element.textContent = message;
+  element.className = "message " + type;
 }
 
-.planes h2 {
-  font-size: 30px;
+function connectionReady() {
+  if (!window.supabase) {
+    alert("No se pudo cargar la biblioteca de Supabase. Revisa tu conexión a Internet.");
+    return false;
+  }
+
+  if (!db) {
+    alert("Falta configurar la clave pública de Supabase en el código.");
+    return false;
+  }
+
+  return true;
 }
 
-.plan-card {
-  max-width: 350px;
-  margin: 25px auto;
-  padding: 25px;
-  border-radius: 18px;
-  background: linear-gradient(145deg, #49352a, #211b18);
-  border: 2px solid #795548;
-  text-align: left;
-  box-shadow: 0 8px 25px #0006;
+/* =====================================
+   VENTANA DE REGISTRO E INICIO DE SESIÓN
+===================================== */
+
+function openAuth(mode) {
+  authMode = mode;
+  updateAuthModal();
+  $("authModal").classList.add("show");
 }
 
-.plan-etiqueta {
-  background: #43a047;
-  color: white;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: bold;
+function closeAuth() {
+  $("authModal").classList.remove("show");
 }
 
-.plan-card h3 {
-  color: #c49a6c;
-  font-size: 25px;
-  margin-top: 20px;
+function updateAuthModal() {
+  const isRegister = authMode === "register";
+
+  $("modalTitle").textContent =
+    isRegister ? "Crear cuenta" : "Iniciar sesión";
+
+  $("authSubmit").textContent =
+    isRegister ? "Registrarme" : "Entrar";
+
+  $("switchText").textContent =
+    isRegister ? "¿Ya tienes cuenta?" : "¿No tienes cuenta?";
+
+  $("switchAuth").textContent =
+    isRegister ? "Iniciar sesión" : "Registrarse";
+
+  $("password").autocomplete =
+    isRegister ? "new-password" : "current-password";
+
+  $("authForm").reset();
+  setMessage($("authMessage"), "");
 }
 
-.plan-card h2 {
-  color: #8bc34a;
+$("loginButton").addEventListener("click", () => openAuth("login"));
+$("registerButton").addEventListener("click", () => openAuth("register"));
+$("heroRegister").addEventListener("click", () => openAuth("register"));
+$("closeModal").addEventListener("click", closeAuth);
+
+$("authModal").addEventListener("click", (event) => {
+  if (event.target === $("authModal")) closeAuth();
+});
+
+$("switchAuth").addEventListener("click", (event) => {
+  event.preventDefault();
+  authMode = authMode === "login" ? "register" : "login";
+  updateAuthModal();
+});
+
+/* =====================================
+   REGISTRO Y ACCESO
+===================================== */
+
+$("authForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  if (!connectionReady()) return;
+
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  const message = $("authMessage");
+  const submit = $("authSubmit");
+
+  if (!email || password.length < 6) {
+    setMessage(message, "Escribe un correo y una contraseña de al menos 6 caracteres.", "error");
+    return;
+  }
+
+  submit.disabled = true;
+  setMessage(message, "Conectando...", "");
+
+  try {
+    let result;
+
+    if (authMode === "register") {
+      result = await db.auth.signUp({
+        email,
+        password
+      });
+    } else {
+      result = await db.auth.signInWithPassword({
+        email,
+        password
+      });
+    }
+
+    if (result.error) {
+      setMessage(message, result.error.message, "error");
+      return;
+    }
+
+    if (authMode === "register" && !result.data.session) {
+      setMessage(
+        message,
+        "Cuenta creada. Revisa tu correo, confirma tu cuenta y después inicia sesión.",
+        "success"
+      );
+      return;
+    }
+
+    closeAuth();
+    await refreshSession();
+
+  } catch (error) {
+    setMessage(message, "Ocurrió un error: " + error.message, "error");
+  } finally {
+    submit.disabled = false;
+  }
+});
+
+/* =====================================
+   SESIÓN
+===================================== */
+
+function updateNavigation(user) {
+  const loggedIn = Boolean(user);
+
+  $("loginButton").classList.toggle("hidden", loggedIn);
+  $("registerButton").classList.toggle("hidden", loggedIn);
+  $("logoutButton").classList.toggle("hidden", !loggedIn);
+  $("panelLink").classList.toggle("hidden", !loggedIn);
+  $("dashboard").classList.toggle("hidden", !loggedIn);
 }
 
-.plan-card small {
-  font-size: 13px;
-  color: #ccc;
+async function refreshSession() {
+  if (!db) return;
+
+  try {
+    const { data, error } = await db.auth.getSession();
+
+    if (error) throw error;
+
+    currentUser = data.session ? data.session.user : null;
+    updateNavigation(currentUser);
+
+    if (currentUser) {
+      $("accountInfo").textContent = currentUser.email || "Cuenta conectada";
+      await loadServers();
+    } else {
+      $("accountInfo").textContent = "";
+      $("serverCount").textContent = "0";
+      $("serverList").replaceChildren();
+    }
+
+  } catch (error) {
+    console.error("Error de sesión:", error);
+  }
 }
 
-.plan-card p {
-  line-height: 1.6;
-  color: #eee;
+async function logout() {
+  if (!db) return;
+
+  $("logoutButton").disabled = true;
+
+  try {
+    const { error } = await db.auth.signOut();
+    if (error) throw error;
+
+    currentUser = null;
+    updateNavigation(null);
+    $("serverCount").textContent = "0";
+    $("serverList").replaceChildren();
+
+    window.location.hash = "inicio";
+
+  } catch (error) {
+    alert("No se pudo cerrar sesión: " + error.message);
+  } finally {
+    $("logoutButton").disabled = false;
+  }
 }
 
-.plan-card ul {
-  padding-left: 20px;
-  line-height: 2;
-  color: #eee;
+$("logoutButton").addEventListener("click", logout);
+
+/* =====================================
+   PLANES
+===================================== */
+
+$("chooseDirt").addEventListener("click", async () => {
+  selectedPlan = "dirt";
+
+  if (!connectionReady()) return;
+
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  if (!data.session) {
+    openAuth("register");
+    return;
+  }
+
+  await createServer();
+});
+
+/* =====================================
+   CREAR REGISTRO DE SERVIDOR
+===================================== */
+
+$("createServerButton").addEventListener("click", createServer);
+
+async function createServer() {
+  if (!connectionReady()) return;
+
+  const { data: sessionData, error: sessionError } =
+    await db.auth.getSession();
+
+  if (sessionError) {
+    alert("Error de sesión: " + sessionError.message);
+    return;
+  }
+
+  const user = sessionData.session?.user;
+
+  if (!user) {
+    openAuth("login");
+    return;
+  }
+
+  const name = prompt("¿Cómo quieres llamar a tu servidor?");
+
+  if (name === null) return;
+
+  const cleanName = name.trim();
+
+  if (!cleanName) {
+    alert("Escribe un nombre para tu servidor.");
+    return;
+  }
+
+  if (cleanName.length > 40) {
+    alert("El nombre no puede tener más de 40 caracteres.");
+    return;
+  }
+
+  const button = $("createServerButton");
+  button.disabled = true;
+
+  try {
+    const { error } = await db
+      .from("servers")
+      .insert({
+        user_id: user.id,
+        name: cleanName,
+        plan: selectedPlan,
+        game: "minecraft"
+      });
+
+    if (error) throw error;
+
+    alert("¡Registro guardado correctamente!");
+    await loadServers();
+
+  } catch (error) {
+    alert("No se pudo guardar el servidor: " + error.message);
+  } finally {
+    button.disabled = false;
+  }
 }
 
-.plan-boton {
-  display: block;
-  text-align: center;
-  background: #43a047;
+/* =====================================
+   CARGAR SERVIDORES
+===================================== */
+
+async function loadServers() {
+  const list = $("serverList");
+
+  if (!db || !currentUser) {
+    list.replaceChildren();
+    return;
+  }
+
+  list.innerHTML = '<div class="empty">Cargando servidores...</div>';
+
+  try {
+    const { data, error } = await db
+      .from("servers")
+      .select("id,name,plan,game,created_at")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    $("serverCount").textContent = String(data.length);
+    list.replaceChildren();
+
+    if (data.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "Todavía no tienes servidores. ¡Crea el primero! 🍕";
+      list.appendChild(empty);
+      return;
+    }
+
+    data.forEach((server) => {
+      const item = document.createElement("div");
+      item.className = "server";
+
+      const info = document.createElement("div");
+
+      const title = document.createElement("h3");
+      title.textContent = "🎮 " + server.name;
+
+      const details = document.createElement("p");
+      details.textContent =
+        (server.game || "minecraft") + " · Plan " + (server.plan || "dirt");
+
+      const status = document.createElement("p");
+      status.className = "status";
+      status.textContent = "✓ Registro guardado";
+
+      info.append(title, details, status);
+      item.appendChild(info);
+      list.appendChild(item);
+    });
+
+  } catch (error) {
+    list.replaceChildren();
+
+    const errorBox = document.createElement("div");
+    errorBox.className = "empty";
+    errorBox.textContent = "Error al cargar servidores: " + error.message;
+    list.appendChild(er
