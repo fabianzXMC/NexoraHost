@@ -132,4 +132,103 @@
   function filterPlugins(){const q=document.getElementById('pluginSearch').value.toLowerCase();document.querySelectorAll('.plugin').forEach(p=>p.style.display=p.dataset.search.includes(q)||p.innerText.toLowerCase().includes(q)?'flex':'none');}
 </script>
 </body>
-</html>
+</html> 
+
+<section id="planes" class="planes">
+  <h2>Nuestros planes</h2>
+  <p>Elige el plan ideal para tu servidor Minecraft.</p>
+
+  <div class="plan-card">
+    <span class="plan-etiqueta">GRATIS</span>
+    <h3>🌱 PLAN DIRT</h3>
+    <h2>$0 <small>/ siempre</small></h2>
+
+    <p>
+      ¡Comienza tu aventura con NexoraHost!
+      El plan Dirt es perfecto para principiantes
+      que quieren crear su primer servidor de Minecraft
+      y jugar con sus amigos sin pagar.
+    </p>
+
+    <ul>
+      <li>✓ Plan completamente gratuito</li>
+      <li>✓ Ideal para principiantes</li>
+      <li>✓ Crea tu primer servidor</li>
+      <li>✓ Juega con tus amigos</li>
+    </ul>
+
+    <a href="#servidores" class="plan-boton">
+      Comenzar gratis
+    </a>
+  </div>
+</section>
+
+<style>
+.planes {
+  padding: 45px 20px;
+  text-align: center;
+  color: white;
+}
+
+.planes h2 {
+  font-size: 30px;
+}
+
+.plan-card {
+  max-width: 350px;
+  margin: 25px auto;
+  padding: 25px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #49352a, #211b18);
+  border: 2px solid #795548;
+  text-align: left;
+  box-shadow: 0 8px 25px #0006;
+}
+
+.plan-etiqueta {
+  background: #43a047;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.plan-card h3 {
+  color: #c49a6c;
+  font-size: 25px;
+  margin-top: 20px;
+}
+
+.plan-card h2 {
+  color: #8bc34a;
+}
+
+.plan-card small {
+  font-size: 13px;
+  color: #ccc;
+}
+
+.plan-card p {
+  line-height: 1.6;
+  color: #eee;
+}
+
+.plan-card ul {
+  padding-left: 20px;
+  line-height: 2;
+  color: #eee;
+}
+
+.plan-boton {
+  display: block;
+  text-align: center;
+  background: #43a047;
+  color: white;
+  padding: 13px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 20px;
+}
+</style>
